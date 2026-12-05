@@ -11,9 +11,10 @@ const FIELD_STAGGER_MS = 160; // fields revealed by the same step fade in one af
  * - Timers live in a ref and are cleared on replay, on unmount and when reduced
  *   motion changes.
  * - With reduced motion the finished scene is shown immediately, with no timers.
+ * - Starts when `stageRef` is on screen (see the effect below).
  * - The scene does not loop: it stays on the finished state until `replay()`.
  */
-export default function useDemoSequence(reducedMotion) {
+export default function useDemoSequence(reducedMotion, stageRef) {
   const [applied, setApplied] = useState(() => (reducedMotion ? conversation.length : 0));
   const timers = useRef([]);
 
@@ -35,15 +36,32 @@ export default function useDemoSequence(reducedMotion) {
     [clearTimers]
   );
 
+  // Plays on load; if the observer first reports the stage below the fold, it waits and starts
+  // once the stage is well on screen. A silent observer leaves the load-time run untouched.
   useEffect(() => {
     if (reducedMotion) {
       clearTimers();
       setApplied(conversation.length);
-    } else {
-      run(startDelayMs);
+      return clearTimers;
     }
-    return clearTimers;
-  }, [reducedMotion, run, clearTimers]);
+    run(startDelayMs);
+    const el = stageRef?.current;
+    if (!el || typeof IntersectionObserver === "undefined") return clearTimers;
+    let waiting = false;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) {
+          if (!waiting) { waiting = true; clearTimers(); setApplied(0); }
+          return;
+        }
+        io.disconnect();
+        if (waiting) run(replayDelayMs);
+      },
+      { rootMargin: "0px 0px -30% 0px" }
+    );
+    io.observe(el);
+    return () => { io.disconnect(); clearTimers(); };
+  }, [reducedMotion, run, clearTimers, stageRef]);
 
   const replay = useCallback(() => {
     if (!reducedMotion) run(replayDelayMs);
