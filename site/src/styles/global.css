@@ -90,16 +90,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .home .skip { background: var(--text); color: var(--bg); }
 .display { font-family: var(--display); font-weight: 700; letter-spacing: -.03em; line-height: 1; text-wrap: balance; }
 
-.home .btn {
-  height: 48px; padding: 0 22px; border-radius: 12px; border: 1px solid transparent;
-  font-size: 15px; font-weight: 600; letter-spacing: 0; text-transform: none;
-}
-.home .btn--dark { background: var(--text); color: var(--bg); }
-.home .btn--dark:hover { background: #fff; box-shadow: 0 8px 22px rgba(0, 0, 0, .35); }
-.home .btn--ghost { background: var(--surface); color: var(--text); border-color: var(--border); }
-.home .btn--ghost:hover { background: var(--surface-2); color: var(--text); }
-.home .btn--sm { height: 40px; padding: 0 16px; font-size: 14px; }
-
 @media (max-width: 480px) {
   :root { --nav-h: 60px; --gutter: 24px; }
   body { font-size: 16px; }
@@ -109,6 +99,18 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 @media (max-width: 340px) {
   :root { --gutter: 20px; }
 }
+
+/* Homepage buttons: :where() keeps one-class specificity so component overrides (hero text link,
+   mobile menu, closing CTA) still win; placed after the phone rules so it sets weight/spacing there too. */
+:where(.home) .btn {
+  height: 48px; padding: 0 22px; border-radius: 12px; border: 1px solid transparent;
+  font-size: 15px; font-weight: 600; letter-spacing: 0; text-transform: none;
+}
+:where(.home) .btn--dark { background: var(--text); color: var(--bg); }
+:where(.home) .btn--dark:hover { background: #fff; box-shadow: 0 8px 22px rgba(0, 0, 0, .35); }
+:where(.home) .btn--ghost { background: var(--surface); color: var(--text); border-color: var(--border); }
+:where(.home) .btn--ghost:hover { background: var(--surface-2); color: var(--text); }
+:where(.home) .btn--sm { height: 40px; padding: 0 16px; font-size: 14px; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
