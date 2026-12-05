@@ -5,6 +5,8 @@ import "./styles/global.css";
 
 const isOnboarding = /^\/onboarding\/?$/.test(window.location.pathname);
 const isReviewQueue = /^\/onboarding-review\/?$/.test(window.location.pathname);
+// Dark theme is homepage-only (plan.md D2); set before render so there is no light flash.
+if (!isOnboarding && !isReviewQueue) document.documentElement.classList.add("home");
 const Onboarding = lazy(() => import("./components/Onboarding"));
 const ManzilReviewQueue = lazy(() => import("./components/ManzilReviewQueue"));
 

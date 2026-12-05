@@ -5,6 +5,14 @@
   font-style: normal;
   font-display: swap;
 }
+/* Display headings (homepage redesign). Licence: assets/instrument-sans-OFL.txt */
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("../assets/instrument-sans-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
 
 :root {
   --forest: #0f3d2e;
@@ -61,6 +69,36 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .reveal { opacity: 0; transform: translateY(20px); animation: rise .8s var(--d, 0ms) var(--ease) forwards; }
 @keyframes rise { to { opacity: 1; transform: none; } }
+
+/* ---------- Homepage dark theme (plan.md D1/D2) ----------
+   New tokens only; the light tokens above stay for onboarding and for sections not yet restyled. */
+.home {
+  --bg: #07140f;
+  --surface: #0d2119;
+  --surface-2: #143026;
+  --text: #f2f5f0;
+  --text-muted: #a5b8ad;
+  --border: rgba(242, 245, 240, .12);
+  --accent: #8fd3ae;
+  --display: "Instrument Sans", "Figtree", system-ui, sans-serif;
+  color-scheme: dark;
+  background: var(--bg);
+}
+.home body { background: var(--bg); color: var(--text); }
+.home ::selection { background: var(--accent); color: var(--bg); }
+.home :focus-visible { outline-color: var(--accent); }
+.home .skip { background: var(--text); color: var(--bg); }
+.display { font-family: var(--display); font-weight: 700; letter-spacing: -.03em; line-height: 1; text-wrap: balance; }
+
+.home .btn {
+  height: 48px; padding: 0 22px; border-radius: 12px; border: 1px solid transparent;
+  font-size: 15px; font-weight: 600; letter-spacing: 0; text-transform: none;
+}
+.home .btn--dark { background: var(--text); color: var(--bg); }
+.home .btn--dark:hover { background: #fff; box-shadow: 0 8px 22px rgba(0, 0, 0, .35); }
+.home .btn--ghost { background: var(--surface); color: var(--text); border-color: var(--border); }
+.home .btn--ghost:hover { background: var(--surface-2); color: var(--text); }
+.home .btn--sm { height: 40px; padding: 0 16px; font-size: 14px; }
 
 @media (max-width: 480px) {
   :root { --nav-h: 60px; --gutter: 24px; }
