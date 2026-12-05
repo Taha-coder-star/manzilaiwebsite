@@ -32,3 +32,8 @@
 @media (prefers-reduced-motion: reduce) {
   .demo-cta__notice { transition: none; }
 }
+
+/* homepage dark theme */
+.home .demo-cta__notice, .home .demo-cta__notice::before { background: var(--surface-2); color: var(--text); }
+.home .demo-cta__notice { box-shadow: 0 6px 16px rgba(0, 0, 0, .4), 0 0 0 1px var(--border); }
+.home .demo-cta__notice::before { box-shadow: -1px -1px 0 0 var(--border); }
