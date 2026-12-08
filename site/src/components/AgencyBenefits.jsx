@@ -1,8 +1,11 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { benefits } from "../data/benefits";
-import { ReplayIcon } from "./Icons";
+import { useLayoutEffect, useRef, useState } from "react";
+import { voiceNote } from "../data/benefits";
+import { conversation } from "../data/demo";
 import useEnquirySequence from "../hooks/useEnquirySequence";
 import "../styles/AgencyBenefits.css";
+
+// The listing the hero bot sends Ahmed (read-only).
+const { listing } = conversation.find((step) => step.listing);
 
 function MessageBubble({ children, className = "" }) {
   return <div className={`benefit-message ${className}`}>{children}</div>;
@@ -149,86 +152,42 @@ function ListingVisual() {
   );
 }
 
-const visuals = { enquiries: EnquiryVisual, handoff: HandoffVisual, listings: ListingVisual };
-
-function BenefitColumn({ benefit, replayVersion }) {
-  const Visual = visuals[benefit.id];
+function VoiceVisual() {
   return (
-    <article className={`benefit-column benefit-column--${benefit.id}`} id={benefit.anchor}>
-      <div className="benefit-copy">
-        <h3>{benefit.title}</h3>
-        <p>{benefit.description}</p>
+    <div className="benefit-visual benefit-visual--voice">
+      <p className="benefit-ui-label">Ahmed’s voice note</p>
+      <div className="benefit-voice" aria-label={`Voice note, ${voiceNote.duration}`} role="img">
+        <span className="benefit-voice__play" />
+        <span className="benefit-voice__wave">{Array.from({ length: 18 }, (_, i) => <i key={i} />)}</span>
+        <span className="benefit-voice__time">{voiceNote.duration}</span>
       </div>
-      <Visual replayVersion={replayVersion} />
-    </article>
+      <Connector />
+      <div className="benefit-draft">
+        <p className="benefit-ui-label">Transcript</p>
+        <p className="benefit-transcript" lang="ur-Latn">{voiceNote.transcript}</p>
+        <p className="benefit-status benefit-status--draft"><span />Added to Ahmed’s brief</p>
+      </div>
+    </div>
   );
 }
 
-export default function AgencyBenefits() {
-  const [enquiryReplay, setEnquiryReplay] = useState(0);
-  const sectionRef = useRef(null);
-  const observerRef = useRef(null);
-  const brokerObserverRef = useRef(null);
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !window.IntersectionObserver) return;
-    const columns = sectionRef.current.querySelectorAll(".benefit-column--listings");
-    const broker = sectionRef.current.querySelector(".benefit-column--handoff");
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-playing");
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    observerRef.current = observer;
-    columns.forEach((column) => observer.observe(column));
-    const brokerObserver = new IntersectionObserver((entries) => {
-      if (entries[0]?.isIntersecting) {
-        broker.classList.add("is-playing");
-        brokerObserver.unobserve(broker);
-      } else {
-        // hide the steps only once the observer is live, so a silent one leaves them shown
-        broker.classList.add("is-ready");
-      }
-    }, { threshold: 0.45 });
-    brokerObserverRef.current = brokerObserver;
-    brokerObserver.observe(broker);
-    return () => {
-      observer.disconnect();
-      brokerObserver.disconnect();
-      observerRef.current = null;
-      brokerObserverRef.current = null;
-    };
-  }, []);
-
-  const replay = () => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    setEnquiryReplay((version) => version + 1);
-    observerRef.current?.disconnect();
-    brokerObserverRef.current?.disconnect();
-    const columns = sectionRef.current.querySelectorAll(".benefit-column:not(.benefit-column--enquiries)");
-    columns.forEach((column) => column.classList.remove("is-playing"));
-    // Recalculate once so every CSS sequence restarts, even on rapid clicks.
-    void sectionRef.current.offsetWidth;
-    columns.forEach((column) => column.classList.add("is-playing"));
-  };
-
+function MatchVisual() {
   return (
-    <section className="agency-benefits" id="benefits" aria-labelledby="benefits-title" ref={sectionRef}>
-      <div className="agency-benefits__inner">
-        <header className="agency-benefits__intro">
-          <h2 id="benefits-title">One enquiry, from WhatsApp to your&nbsp;team.</h2>
-        </header>
-        <div className="agency-benefits__grid">
-          {benefits.map((benefit) => <BenefitColumn benefit={benefit} key={benefit.id} replayVersion={enquiryReplay} />)}
-        </div>
-        <div className="agency-benefits__foot">
-          <p className="agency-benefits__note">Illustrative examples</p>
-          <button className="agency-benefits__replay" type="button" onClick={replay}><ReplayIcon />Replay examples</button>
+    <div className="benefit-visual benefit-visual--matching">
+      <p className="benefit-ui-label">From your listings</p>
+      <div className="benefit-draft benefit-match">
+        <img src={listing.image} alt="" width="320" height="142" />
+        <div>
+          <strong>{listing.price}</strong>
+          <span>{listing.title}</span>
+          <span>{listing.area}</span>
         </div>
       </div>
-    </section>
+      <p className="benefit-match__fit">Ahmed’s budget: up to PKR 3 crore</p>
+      <p className="benefit-status benefit-status--draft"><span />Within budget</p>
+    </div>
   );
 }
+
+// One visual per card in data/benefits.js, keyed by id.
+export const visuals = { enquiries: EnquiryVisual, voice: VoiceVisual, matching: MatchVisual, handoff: HandoffVisual, listings: ListingVisual };
