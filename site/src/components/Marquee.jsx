@@ -8,7 +8,7 @@ function Copy({ hidden }) {
   return (
     <ul className="marquee__copy" aria-hidden={hidden || undefined}>
       {[...words, ...words].map((w, i) => (
-        <li key={i}>{w}</li>
+        <li key={i} aria-hidden={i >= words.length || undefined}>{w}</li>
       ))}
     </ul>
   );
@@ -31,7 +31,7 @@ export default function Marquee() {
           <Copy />
         </div>
       </div>
-      <button type="button" className="marquee__toggle" aria-pressed={paused} onClick={() => setPaused((p) => !p)}>
+      <button type="button" className="marquee__toggle" onClick={() => setPaused((p) => !p)}>
         {paused ? "Play" : "Pause"} motion
       </button>
     </section>

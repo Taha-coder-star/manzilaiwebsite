@@ -59,8 +59,8 @@
 }
 .marquee__toggle:hover { color: var(--text); }
 
-.marquee:hover .marquee__track,
 .marquee.is-paused .marquee__track { animation-play-state: paused; }
+@media (hover: hover) { .marquee:hover .marquee__track { animation-play-state: paused; } }
 
 @keyframes marquee { to { transform: translateX(-50%); } }
 
