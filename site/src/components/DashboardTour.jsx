@@ -32,7 +32,7 @@ export default function DashboardTour() {
   useEffect(() => {
     if (!window.IntersectionObserver) return;
     const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.4 });
-    io.observe(ref.current);
+    io.observe(ref.current.querySelector(".tour__screen")); // the section is too tall for 40% on short screens
     return () => io.disconnect();
   }, []);
 
@@ -44,7 +44,8 @@ export default function DashboardTour() {
       className="tour" ref={ref} aria-labelledby="tour-title"
       data-cycling={cycling || undefined}
       data-paused={!inView || hover || focus || undefined}
-      onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}
+      // mouse only: an emulated touch "hover" would pause the tour until the next tap elsewhere
+      onPointerEnter={(e) => e.pointerType === "mouse" && setHover(true)} onPointerLeave={() => setHover(false)}
       onFocus={() => setFocus(true)}
       onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setFocus(false)}
     >
