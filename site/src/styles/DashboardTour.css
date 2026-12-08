@@ -1,0 +1,38 @@
+.tour { padding: clamp(64px, 8vw, 120px) 0; }
+.tour__inner { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gutter); }
+
+.tour__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); align-items: end; gap: 24px clamp(40px, 6vw, 96px); }
+.tour__title { margin: 0; max-width: 720px; font-size: clamp(32px, 4.4vw, 64px); color: var(--text); }
+.tour__lede { margin: 0; font-size: clamp(16px, 1.3vw, 18px); line-height: 1.55; color: var(--text-muted); }
+
+.tour__picks { display: flex; flex-wrap: wrap; gap: 8px; margin: clamp(32px, 4vw, 48px) 0 20px; }
+.tour__pick {
+  position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 10px;
+  min-height: 44px; padding: 0 16px; border: 0; border-radius: 12px; cursor: pointer;
+  background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); color: var(--text-muted);
+  font: inherit; font-size: 15px; font-weight: 600; transition: background-color .2s, color .2s;
+}
+.tour__pick:hover { background: var(--surface-2); color: var(--text); }
+.tour__pick b { min-width: 24px; padding: 0 7px; border-radius: 999px; background: var(--surface-2); font-size: 13px; line-height: 20px; text-align: center; color: var(--text); }
+.tour__pick[aria-pressed="true"] { background: var(--text); color: var(--bg); box-shadow: none; }
+.tour__pick[aria-pressed="true"] b { background: var(--bg); color: var(--text); }
+
+/* progress bar of the current view while the tour cycles; its animationend advances the tour */
+[data-cycling] .tour__pick[aria-pressed="true"]::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--accent);
+  transform-origin: left; animation: tour-progress 4s linear;
+}
+[data-cycling][data-paused] .tour__pick::after { animation-play-state: paused; }
+@keyframes tour-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+.tour__screen { margin: 0; }
+.tour__caption { margin-top: 16px; font-size: 13px; color: var(--text-muted); }
+
+@media (max-width: 900px) {
+  .tour__head { grid-template-columns: minmax(0, 1fr); }
+  .tour__lede { max-width: 560px; }
+}
+
+@media (max-width: 480px) {
+  .tour__pick { padding: 0 12px; font-size: 14px; }
+}
