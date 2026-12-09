@@ -1,10 +1,10 @@
-// Verbatim from the owner's "Manzil_AI_Website_Terms_DRAFT" PDF (version 0.1). Bracketed fields are still
-// unfilled in that draft; replace them here when the owner confirms them.
+// From the owner's "Manzil_AI_Website_Terms_DRAFT" PDF (version 0.1). Placeholders filled per owner 2026-12-09:
+// not yet a registered company, site manzilai.pk, no email or address yet, governing-law line removed.
 export const termsMeta = {
   title: "Manzil AI Terms and Conditions",
-  status: "Draft for review. Version 0.1 prepared 18 November 2026. Effective date: [EFFECTIVE DATE].",
+  status: "Draft for review. Version 0.1 prepared 18 November 2026. Effective date: 9 December 2026.",
   intro: [
-    "These Terms and Conditions apply to [WEBSITE URL] and the Manzil AI features made available through it. The website is operated by [LEGAL NAME], trading as Manzil AI, at [BUSINESS ADDRESS] (\"we\", \"us\" or \"our\"). \"You\" means the person accepting these terms or the organization that person is authorized to represent.",
+    "These Terms and Conditions apply to manzilai.pk and the Manzil AI features made available through it. The website is operated by the founders of Manzil AI, which is not yet registered as a company (\"we\", \"us\" or \"our\"). \"You\" means the person accepting these terms or the organization that person is authorized to represent.",
   ],
 };
 
@@ -79,13 +79,13 @@ export const termsSections = [
     title: "Changes and disputes",
     body: [
       "We may update these terms with a revised version and effective date. Material changes will be brought to your attention before applying to future use, and fresh acceptance requested where required. Changes do not retroactively authorize new fees or override an existing paid-service agreement.",
-      "Please contact us first so we can try to resolve a concern. Governing law and dispute forum: [CONFIRM BEFORE PUBLICATION]. Any mandatory rights and jurisdictional protections that apply to you remain unaffected. If a provision is unenforceable, the remaining provisions continue to the extent permitted by law.",
+      "Please contact us first so we can try to resolve a concern. Any mandatory rights and jurisdictional protections that apply to you remain unaffected. If a provision is unenforceable, the remaining provisions continue to the extent permitted by law.",
     ],
   },
   {
     title: "Contact",
     body: [
-      "Questions or notices about these terms: [BUSINESS EMAIL]. Operator: [LEGAL NAME], trading as Manzil AI, [BUSINESS ADDRESS].",
+      "Questions or notices about these terms: contact us through manzilai.pk. Operator: the founders of Manzil AI, which is not yet registered as a company.",
     ],
   },
 ];
