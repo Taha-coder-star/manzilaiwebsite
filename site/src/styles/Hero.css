@@ -9,12 +9,12 @@ h1 { margin: 0; font-size: clamp(32px, 4.2vw, 58px); line-height: 1.06; font-wei
 .hero {
   position: relative; margin-top: calc(var(--nav-h) * -1);
   padding: calc(var(--nav-h) + clamp(56px, 8vw, 112px)) var(--gutter) clamp(56px, 6vw, 96px);
-  background: radial-gradient(1100px 560px at 50% 10%, rgba(143, 211, 174, .07), transparent 70%), var(--bg);
+  background: radial-gradient(1100px 560px at 50% 10%, rgba(95, 158, 127, .14), transparent 70%), var(--bg);
   overflow: clip;
 }
 .hero::before { /* faint dot grid, fading out towards the edges */
   content: ""; position: absolute; inset: 0; pointer-events: none;
-  background-image: radial-gradient(rgba(242, 245, 240, .07) 1px, transparent 1.4px); background-size: 28px 28px;
+  background-image: radial-gradient(rgba(15, 61, 46, .08) 1px, transparent 1.4px); background-size: 28px 28px;
   -webkit-mask-image: radial-gradient(900px 620px at 50% 30%, #000, transparent 75%);
   mask-image: radial-gradient(900px 620px at 50% 30%, #000, transparent 75%);
 }
@@ -25,7 +25,7 @@ h1 { margin: 0; font-size: clamp(32px, 4.2vw, 58px); line-height: 1.06; font-wei
   border-radius: 999px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border);
   font-size: 13px; line-height: 18px; font-weight: 600; color: var(--text);
 }
-.hero__pill i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px rgba(143, 211, 174, .18); }
+.hero__pill i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px rgba(27, 90, 69, .16); }
 /* wide column so the 92px headline balances onto two lines instead of three */
 .hero__title { position: relative; max-width: 1100px; margin: 0; font-size: clamp(42px, 6.4vw, 92px); line-height: .98; color: var(--text); }
 .hero__lede { position: relative; max-width: 620px; margin: 28px 0 0; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.55; color: var(--text-muted); text-wrap: balance; }
@@ -36,7 +36,7 @@ h1 { margin: 0; font-size: clamp(32px, 4.2vw, 58px); line-height: 1.06; font-wei
 .hero__clock {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
   display: flex; font-family: var(--display); font-weight: 700; line-height: 1; letter-spacing: 0; white-space: nowrap;
-  font-size: clamp(64px, 19vw, 260px); color: transparent; -webkit-text-stroke: 1px rgba(242, 245, 240, .13);
+  font-size: clamp(64px, 19vw, 260px); color: transparent; -webkit-text-stroke: 1px rgba(15, 61, 46, .12);
   pointer-events: none; user-select: none;
 }
 .hero__clock span { display: inline-block; width: .6em; text-align: center; }
@@ -50,7 +50,7 @@ h1 { margin: 0; font-size: clamp(32px, 4.2vw, 58px); line-height: 1.06; font-wei
 .stage::before {
   /* hugs the 680px pair with 100px either side rather than spanning the full container */
   content: ""; position: absolute; inset: 64px max(0px, calc(50% - 440px)) 0; border-radius: 28px;
-  background: radial-gradient(560px 360px at 50% 0%, rgba(143, 211, 174, .09), transparent 70%), var(--surface);
+  background: radial-gradient(560px 360px at 50% 0%, rgba(95, 158, 127, .12), transparent 70%), var(--surface);
   box-shadow: inset 0 0 0 1px var(--border);
 }
 

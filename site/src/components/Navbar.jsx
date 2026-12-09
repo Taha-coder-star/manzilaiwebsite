@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { navItems } from "../data/nav";
-import logoLight from "../assets/manzil-mark-light.svg";
+import logoDark from "../assets/manzil-mark-dark.svg";
 import DemoLink from "./DemoLink";
 import { Chevron } from "./Icons";
 import "../styles/Navbar.css";
@@ -118,7 +118,7 @@ export default function Navbar() {
     <header ref={headerRef} className={`nav${scrolled || menuOpen ? " is-scrolled" : ""}`}>
       <div className="nav__bar">
         <a className="brand" href="#" aria-label="Manzil AI home">
-          <img src={logoLight} alt="" width="22" height="27" />
+          <img src={logoDark} alt="" width="22" height="27" />
           <span>Manzil AI</span>
         </a>
 

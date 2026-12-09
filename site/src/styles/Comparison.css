@@ -10,8 +10,8 @@
 .cmp__table tbody th { width: 40%; padding-left: clamp(16px, 2.4vw, 30px); text-align: left; color: var(--text); font-size: 17px; font-weight: 600; line-height: 1.35; }
 .cmp__table thead td { width: 40%; }
 
-.cmp__us { background: rgba(143, 211, 174, .07); }
-.cmp__table thead .cmp__us { background: var(--forest); color: var(--text); font-size: 18px; font-weight: 700; }
+.cmp__us { background: rgba(95, 158, 127, .1); }
+.cmp__table thead .cmp__us { background: var(--forest); color: #fff; font-size: 18px; font-weight: 700; }
 .cmp__brand { display: inline-flex; align-items: center; gap: 8px; }
 .cmp__brand img { width: 15px; height: auto; }
 .cmp__table td.cmp__us .cmp__text { color: var(--accent); font-weight: 700; }

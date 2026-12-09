@@ -1,7 +1,7 @@
 import DemoLink from "./DemoLink";
 import { DEMO_URL, PRIVACY_URL } from "../config";
 import { Arrow } from "./Icons";
-import mark from "../assets/manzil-mark-light.svg";
+import mark from "../assets/manzil-mark-dark.svg";
 import "../styles/HomepageClose.css";
 
 const questions = [

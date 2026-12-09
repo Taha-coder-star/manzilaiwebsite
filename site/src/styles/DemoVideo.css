@@ -52,11 +52,11 @@
   background: var(--text);
   color: var(--bg);
   font-weight: 600;
-  box-shadow: 0 8px 22px rgba(0, 0, 0, .35);
+  box-shadow: 0 8px 22px rgba(15, 61, 46, .24);
   transition: background-color .25s;
 }
 
-.demo-video__trigger:hover .demo-video__play { background: #fff; }
+.demo-video__trigger:hover .demo-video__play { background: #0a2d22; }
 .demo-video__play::before {
   content: "";
   border-block: 6px solid transparent;

@@ -70,18 +70,18 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .reveal { opacity: 0; transform: translateY(20px); animation: rise .8s var(--d, 0ms) var(--ease) forwards; }
 @keyframes rise { to { opacity: 1; transform: none; } }
 
-/* ---------- Homepage dark theme (plan.md D1/D2) ----------
-   New tokens only; the light tokens above stay for onboarding and for sections not yet restyled. */
+/* ---------- Homepage theme (plan.md D2) ----------
+   Original light brand palette (as on manzilai.pk): mint page, warm-white cards, forest text. */
 .home {
-  --bg: #07140f;
-  --surface: #0d2119;
-  --surface-2: #143026;
-  --text: #f2f5f0;
-  --text-muted: #a5b8ad;
-  --border: rgba(242, 245, 240, .12);
-  --accent: #8fd3ae;
+  --bg: var(--mint);
+  --surface: var(--warm);
+  --surface-2: var(--warm-2);
+  --text: var(--forest);
+  --text-muted: var(--muted);
+  --border: rgba(15, 61, 46, .12);
+  --accent: var(--forest-2);
   --display: "Instrument Sans", "Figtree", system-ui, sans-serif;
-  color-scheme: dark;
+  color-scheme: light;
   background: var(--bg);
 }
 .home body { background: var(--bg); color: var(--text); }
@@ -107,7 +107,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   font-size: 15px; font-weight: 600; letter-spacing: 0; text-transform: none;
 }
 :where(.home) .btn--dark { background: var(--text); color: var(--bg); }
-:where(.home) .btn--dark:hover { background: #fff; box-shadow: 0 8px 22px rgba(0, 0, 0, .35); }
+:where(.home) .btn--dark:hover { background: #0a2d22; box-shadow: 0 8px 18px rgba(15, 61, 46, .24); }
 :where(.home) .btn--ghost { background: var(--surface); color: var(--text); border-color: var(--border); }
 :where(.home) .btn--ghost:hover { background: var(--surface-2); color: var(--text); }
 :where(.home) .btn--sm { height: 40px; padding: 0 16px; font-size: 14px; }
