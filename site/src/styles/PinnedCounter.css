@@ -1,0 +1,47 @@
+/* Default (phones, short screens, reduced motion, no JS): finished state. The hook lowers --cp while pinned. */
+.counter { --cp: 1; padding: clamp(64px, 8vw, 120px) 0; }
+.counter__inner {
+  display: grid; grid-template-columns: 1fr minmax(0, 480px); align-items: center; gap: clamp(40px, 6vw, 96px);
+  max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gutter);
+}
+
+.counter__title { margin: 0; max-width: 560px; font-size: clamp(36px, 4.4vw, 64px); color: var(--text); }
+.counter__lede { max-width: 480px; margin: 20px 0 0; font-size: clamp(16px, 1.3vw, 18px); line-height: 1.55; color: var(--text-muted); }
+
+.counter__stat { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 16px; margin: clamp(28px, 4vw, 48px) 0 0; }
+.counter__num {
+  font-family: var(--display); font-weight: 700; font-size: clamp(120px, 14vw, 200px); line-height: .8;
+  letter-spacing: -.04em; font-variant-numeric: tabular-nums; color: var(--accent);
+}
+.counter__unit { font-size: 15px; font-weight: 600; color: var(--text-muted); }
+.counter__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.counter__card {
+  margin: 0; padding: clamp(20px, 2.4vw, 32px); border-radius: 24px;
+  background: var(--surface); box-shadow: inset 0 0 0 1px var(--border);
+}
+.counter__msg {
+  margin: 0 0 24px; padding: 12px 14px; border-radius: 4px 16px 16px 16px;
+  background: var(--surface-2); font-size: 15px; line-height: 1.5; color: var(--text);
+}
+.counter__fields { display: grid; gap: 18px; margin: 0; padding: 0; list-style: none; }
+.counter__fields li {
+  --f: clamp(0, calc(var(--cp) * var(--n) - var(--i)), 1); /* this row's 0..1 share of the progress */
+  display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; align-items: baseline;
+}
+.counter__label { font-size: 13px; font-weight: 600; color: var(--text-muted); }
+.counter__value { justify-self: end; font-size: 15px; font-weight: 600; color: var(--text); opacity: max(.25, var(--f)); }
+.counter__bar { grid-column: 1 / -1; height: 6px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+.counter__bar i { display: block; height: 100%; border-radius: inherit; background: var(--accent); transform: scaleX(var(--f)); transform-origin: left; }
+.counter__caption { margin-top: 20px; font-size: 13px; color: var(--text-muted); }
+
+/* Keep in sync with PIN_QUERY in hooks/useCounterScroll.js (the hook is off under reduced motion, so no tall dead scroll then). */
+@media (min-width: 901px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
+  .counter { height: 260vh; padding: 0; }
+  .counter__pin { position: sticky; top: var(--nav-h); height: calc(100vh - var(--nav-h)); display: grid; align-items: center; }
+}
+
+@media (max-width: 900px) {
+  .counter__inner { grid-template-columns: minmax(0, 1fr); }
+  .counter__card { max-width: 560px; }
+}

@@ -5,6 +5,14 @@
   font-style: normal;
   font-display: swap;
 }
+/* Display headings (homepage redesign). Licence: assets/instrument-sans-OFL.txt */
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("../assets/instrument-sans-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
 
 :root {
   --forest: #0f3d2e;
@@ -62,6 +70,26 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .reveal { opacity: 0; transform: translateY(20px); animation: rise .8s var(--d, 0ms) var(--ease) forwards; }
 @keyframes rise { to { opacity: 1; transform: none; } }
 
+/* ---------- Homepage theme (plan.md D2) ----------
+   Original light brand palette (as on manzilai.pk): mint page, warm-white cards, forest text. */
+.home {
+  --bg: var(--mint);
+  --surface: var(--warm);
+  --surface-2: var(--warm-2);
+  --text: var(--forest);
+  --text-muted: var(--muted);
+  --border: rgba(15, 61, 46, .12);
+  --accent: var(--forest-2);
+  --display: "Instrument Sans", "Figtree", system-ui, sans-serif;
+  color-scheme: light;
+  background: var(--bg);
+}
+.home body { background: var(--bg); color: var(--text); }
+.home ::selection { background: var(--accent); color: var(--bg); }
+.home :focus-visible { outline-color: var(--accent); }
+.home .skip { background: var(--text); color: var(--bg); }
+.display { font-family: var(--display); font-weight: 700; letter-spacing: -.03em; line-height: 1; text-wrap: balance; }
+
 @media (max-width: 480px) {
   :root { --nav-h: 60px; --gutter: 24px; }
   body { font-size: 16px; }
@@ -71,6 +99,18 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 @media (max-width: 340px) {
   :root { --gutter: 20px; }
 }
+
+/* Homepage buttons: :where() keeps one-class specificity so component overrides (hero text link,
+   mobile menu, closing CTA) still win; placed after the phone rules so it sets weight/spacing there too. */
+:where(.home) .btn {
+  height: 48px; padding: 0 22px; border-radius: 12px; border: 1px solid transparent;
+  font-size: 15px; font-weight: 600; letter-spacing: 0; text-transform: none;
+}
+:where(.home) .btn--dark { background: var(--text); color: var(--bg); }
+:where(.home) .btn--dark:hover { background: #0a2d22; box-shadow: 0 8px 18px rgba(15, 61, 46, .24); }
+:where(.home) .btn--ghost { background: var(--surface); color: var(--text); border-color: var(--border); }
+:where(.home) .btn--ghost:hover { background: var(--surface-2); color: var(--text); }
+:where(.home) .btn--sm { height: 40px; padding: 0 16px; font-size: 14px; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

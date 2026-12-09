@@ -24,7 +24,7 @@ export default function Comparison() {
   return (
     <section className="cmp" id="compare" aria-labelledby="compare-title">
       <div className="cmp__inner">
-        <h2 id="compare-title">How Manzil AI compares</h2>
+        <h2 id="compare-title" className="cmp__title display">How Manzil AI compares</h2>
         <div className="cmp__card">
           <table className="cmp__table">
             <caption className="sr-only">Manzil AI compared with replying by hand and generic chatbots</caption>
