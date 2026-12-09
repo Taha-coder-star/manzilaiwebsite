@@ -43,33 +43,35 @@ export default function DemoVideo() {
 
   return (
     <section className="demo-video" id="demo-video" tabIndex={-1} aria-labelledby="demo-video-title">
-      <h2 id="demo-video-title">See Manzil AI in action</h2>
-      <div className="demo-video__frame" data-cut={cut}>
-        {!showPlayer && (
-          <button className="demo-video__trigger" type="button" ref={playButton} onClick={play}>
-            <picture>
-              {!cut && <source media={PORTRAIT_QUERY} srcSet={cuts.portrait.poster} />}
-              <img src={cuts[cut ?? "landscape"].poster} alt="" loading="lazy" />
-            </picture>
-            <span className="demo-video__play">{playbackFailed ? "Try again" : "Play demo"}</span>
-          </button>
+      <div className="demo-video__inner">
+        <h2 id="demo-video-title" className="demo-video__title display">See Manzil AI in action</h2>
+        <div className="demo-video__frame" data-cut={cut}>
+          {!showPlayer && (
+            <button className="demo-video__trigger" type="button" ref={playButton} onClick={play}>
+              <picture>
+                {!cut && <source media={PORTRAIT_QUERY} srcSet={cuts.portrait.poster} />}
+                <img src={cuts[cut ?? "landscape"].poster} alt="" loading="lazy" />
+              </picture>
+              <span className="demo-video__play">{playbackFailed ? "Try again" : "Play demo"}</span>
+            </button>
+          )}
+          <video
+            ref={player}
+            controls
+            playsInline
+            preload="none"
+            hidden={!showPlayer}
+            tabIndex={0}
+            aria-label="Manzil AI demo video"
+            onError={() => setPlaybackFailed(true)}
+          />
+        </div>
+        {playbackFailed && (
+          <p className="demo-video__error" role="status">
+            The video couldn’t load. You can try again or <a href="#how">view the interactive example</a>.
+          </p>
         )}
-        <video
-          ref={player}
-          controls
-          playsInline
-          preload="none"
-          hidden={!showPlayer}
-          tabIndex={0}
-          aria-label="Manzil AI demo video"
-          onError={() => setPlaybackFailed(true)}
-        />
       </div>
-      {playbackFailed && (
-        <p className="demo-video__error" role="status">
-          The video couldn’t load. You can try again or <a href="#how">view the interactive example</a>.
-        </p>
-      )}
     </section>
   );
 }
