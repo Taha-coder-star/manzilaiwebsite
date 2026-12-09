@@ -1,6 +1,7 @@
 import DemoLink from "./DemoLink";
 import { DEMO_URL, PRIVACY_URL } from "../config";
-import mark from "../assets/manzil-mark-dark.svg";
+import { Arrow } from "./Icons";
+import mark from "../assets/manzil-mark-light.svg";
 import "../styles/HomepageClose.css";
 
 const questions = [
@@ -26,7 +27,7 @@ export default function HomepageClose() {
   return (
     <div className="homepage-close">
       <section className="launch-faq" id="faq" aria-labelledby="faq-title">
-        <h2 id="faq-title">Getting started with Manzil AI</h2>
+        <h2 id="faq-title" className="launch-faq__title display">Getting started with Manzil AI</h2>
         <div className="launch-faq__items">
           {questions.map(({ title, answer }) => (
             <details key={title}>
@@ -37,8 +38,15 @@ export default function HomepageClose() {
         </div>
       </section>
       <section className="launch-demo" aria-labelledby="launch-demo-title">
-        <h2 id="launch-demo-title">See how Manzil AI would handle an enquiry for your agency</h2>
-        <DemoLink />
+        <h2 id="launch-demo-title" className="launch-demo__title display">Your next enquiry,<br />handled on WhatsApp.</h2>
+        <p className="launch-demo__lede">See how Manzil AI would handle an enquiry for your agency.</p>
+        {/* same pair as the hero; .cta-row comes from Hero.css */}
+        <div className="cta-row">
+          <DemoLink />
+          <a className="btn btn--ghost" href="#demo-video">
+            Watch the demo (2:30) <Arrow />
+          </a>
+        </div>
       </section>
     </div>
   );
