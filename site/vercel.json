@@ -17,6 +17,10 @@
     {
       "source": "/onboarding-review",
       "destination": "/index.html"
+    },
+    {
+      "source": "/terms",
+      "destination": "/index.html"
     }
   ]
 }

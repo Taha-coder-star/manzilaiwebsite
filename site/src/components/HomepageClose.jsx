@@ -1,5 +1,7 @@
 import DemoLink from "./DemoLink";
 import { DEMO_URL, PRIVACY_URL } from "../config";
+
+const CLIENT_SIGN_IN = import.meta.env.VITE_CLIENT_SIGN_IN_ENABLED === "true";
 import { Arrow } from "./Icons";
 import mark from "../assets/manzil-mark-dark.svg";
 import "../styles/HomepageClose.css";
@@ -54,19 +56,36 @@ export default function HomepageClose() {
 
 export function SiteFooter() {
   const contactUrl = DEMO_URL.split(/[?#]/, 1)[0];
+  // Root-relative so the same footer works on /terms as well as the homepage.
+  const columns = [
+    { title: "Product", links: [["How it works", "/#how"], ["Features", "/#benefits"], ["Demo video", "/#demo-video"], ["FAQ", "/#faq"]] },
+    { title: "Company", links: [["Team", "/#team"], ["Partners", "/#partners"]] },
+    { title: "Legal", links: [["Terms and Conditions", "/terms"], PRIVACY_URL && ["Privacy policy", PRIVACY_URL]] },
+    { title: "Contact", links: [contactUrl && ["WhatsApp", contactUrl], CLIENT_SIGN_IN && ["Client sign in", "/onboarding"]] },
+  ].map((c) => ({ ...c, links: c.links.filter(Boolean) })).filter((c) => c.links.length);
 
   return (
     <footer className="site-footer">
       <div className="site-footer__inner">
-        <a className="brand" href="#hero">
-          <img src={mark} alt="" width="22" height="27" />
-          <span>Manzil AI</span>
-        </a>
-        <div className="site-footer__links">
-          {contactUrl && <a href={contactUrl}>Contact on WhatsApp</a>}
-          {PRIVACY_URL && <a href={PRIVACY_URL}>Privacy policy</a>}
+        <div className="site-footer__about">
+          <a className="brand" href="/#hero">
+            <img src={mark} alt="" width="22" height="27" />
+            <span>Manzil AI</span>
+          </a>
+          <p>The WhatsApp property assistant for real-estate agencies in Pakistan.</p>
         </div>
+        <nav className="site-footer__cols" aria-label="Footer">
+          {columns.map((col) => (
+            <div key={col.title}>
+              <h2>{col.title}</h2>
+              <ul>
+                {col.links.map(([label, href]) => <li key={label}><a href={href}>{label}</a></li>)}
+              </ul>
+            </div>
+          ))}
+        </nav>
       </div>
+      <p className="site-footer__legal">© {new Date().getFullYear()} Manzil AI. All rights reserved.</p>
     </footer>
   );
 }
